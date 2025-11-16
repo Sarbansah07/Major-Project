@@ -1,0 +1,23 @@
+{
+  "name": "fabric-simulation",
+  "version": "1.0.0",
+  "description": "Mock Hyperledger Fabric chaincode simulation for vehicle insurance",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "keywords": ["blockchain", "fabric", "simulation"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "level": "^8.0.0",
+    "body-parser": "^1.20.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}
+

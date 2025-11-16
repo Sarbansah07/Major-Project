@@ -1,0 +1,21 @@
+{
+  "name": "hybrid-blockchain-vehicle-insurance",
+  "version": "1.0.0",
+  "description": "Hybrid Blockchain + AI Vehicle Insurance System",
+  "scripts": {
+    "install-all": "npm run install:contracts && npm run install:frontend && npm run install:fabric",
+    "install:contracts": "cd smart-contracts && npm install",
+    "install:frontend": "cd frontend-dapp && npm install",
+    "install:fabric": "cd fabric-simulation && npm install",
+    "start": "node scripts/start-services.js",
+    "start:contracts": "cd smart-contracts && npx hardhat node",
+    "start:fabric": "cd fabric-simulation && npm start",
+    "start:ml": "cd ml-backend && python -m uvicorn main:app --reload",
+    "start:frontend": "cd frontend-dapp && npm run dev",
+    "deploy:contracts": "cd smart-contracts && npm run deploy"
+  },
+  "keywords": ["blockchain", "ethereum", "fabric", "ai", "insurance"],
+  "author": "",
+  "license": "MIT"
+}
+

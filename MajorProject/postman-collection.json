@@ -1,0 +1,168 @@
+{
+  "info": {
+    "name": "Vehicle Insurance API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "ML Backend",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["health"]
+            }
+          }
+        },
+        {
+          "name": "Upload to IPFS",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:8000/upload-ipfs",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["upload-ipfs"]
+            }
+          }
+        },
+        {
+          "name": "Run ML Analysis",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ipfs_cid\": \"QmYourCIDHere\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/run-ml",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["run-ml"]
+            }
+          }
+        },
+        {
+          "name": "Evaluate Claim",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"claim_id\": 1,\n  \"policy_id\": 1,\n  \"severity\": 75,\n  \"ipfs_evidence_cid\": \"QmEvidenceCID\",\n  \"ml_report_cid\": \"QmMLReportCID\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/evaluate-claim",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["evaluate-claim"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fabric Simulation",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/fabric/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["fabric", "health"]
+            }
+          }
+        },
+        {
+          "name": "Verify Claim",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"claimId\": 1,\n  \"severity\": 75\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3001/fabric/verify",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["fabric", "verify"]
+            }
+          }
+        },
+        {
+          "name": "Get Claim",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/fabric/claim/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["fabric", "claim", "1"]
+            }
+          }
+        },
+        {
+          "name": "List All Claims",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3001/fabric/claims",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3001",
+              "path": ["fabric", "claims"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+

@@ -1,0 +1,15 @@
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+python-multipart==0.0.6
+torch==2.1.0
+torchvision==0.16.0
+pillow==10.1.0
+numpy==1.24.3
+requests==2.31.0
+aiofiles==23.2.1
+python-dotenv==1.0.0
+pydantic==2.5.0
+ipfshttpclient==0.8.0a2
+web3==6.11.3
+cryptography==41.0.7
+
